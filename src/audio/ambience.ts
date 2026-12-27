@@ -1,4 +1,8 @@
-import paddleUrl from './assets/paddle.mp3';
+import { acousticState, ContactPlayer, SurfCues } from './contacts.ts';
+import contactUrl from './assets/contact.mp3';
+import vaultUrl from './assets/vault.mp3';
+import frothUrl from './assets/froth.mp3';
+import lapUrl from './assets/lap.mp3';
 import {bowPressure} from '../sim/nose-ride.ts';
 import railUrl from './assets/rail.mp3';
 import coveUrl from './assets/cove-surf.mp3';
@@ -9,7 +13,7 @@ import headlandUrl from './assets/headland.mp3';
 import limiterSource from './peak-limiter.js?raw';
 import cutTheEngine from './assets/cut-the-engine.mp3';
 import cambioDeMano from './assets/cambio-de-mano.mp3';
-import { PADDLE_CYCLE_SECONDS, type SurfState } from '../sim/surf.ts';
+import { type SurfState } from '../sim/surf.ts';
 
 const soundtrack = [outsideLine, ripCurrentRelay, cutTheEngine, cambioDeMano];
 
@@ -41,8 +45,12 @@ export class OceanAudio {
   private musicGain?: GainNode;
   private nextSong = Math.floor(Math.random() * soundtrack.length);
   private rail?: Layer;
-  private stroke?: AudioBuffer;
-  private lastStroke = -1;
+  private contacts?: ContactPlayer;
+  private cues = new SurfCues();
+  private vault?: Layer;
+  private froth?: Layer;
+  private lap?: Layer;
+  private wallPan?: StereoPannerNode;
   private railPan?: StereoPannerNode;
   private loading?: Promise<void>;
   private requested = false;
@@ -61,7 +69,7 @@ export class OceanAudio {
     if (!enabled) return false;
     try {
       if (!this.context) {
-        this.context = new AudioContext({ latencyHint: 'playback' });
+        this.context = new AudioContext({ latencyHint: 'interactive' });
         this.master = this.context.createGain();
         this.master.gain.value = 0;
         this.master.connect(this.context.destination);
@@ -117,7 +125,7 @@ export class OceanAudio {
     this.sea.frequency.value = 4700;
     this.sea.gain.value = -2.8;
     this.sea.connect(rumble).connect(this.sum);
-    const [surf, rail, paddle, reef, headland] = await Promise.all([coveUrl, railUrl, paddleUrl, reefUrl, headlandUrl].map(url => decode(context, url)));
+    const [surf, rail, contacts, reef, headland, vault, froth, lap] = await Promise.all([coveUrl, railUrl, contactUrl, reefUrl, headlandUrl, vaultUrl, frothUrl, lapUrl].map(url => decode(context, url)));
     if (this.disposed) return;
     this.coastBus = context.createGain();
     this.coastBus.gain.value = this.levels.coast;
@@ -144,7 +152,12 @@ export class OceanAudio {
     this.railPan = context.createStereoPanner();
     this.railPan.connect(this.boardBus);
     this.rail = layer(rail, 0, this.railPan);
-    this.stroke = paddle;
+    this.contacts = new ContactPlayer(context, contacts, this.boardBus);
+    this.wallPan = context.createStereoPanner();
+    this.wallPan.connect(this.coastBus);
+    this.vault = layer(vault, 0, this.wallPan);
+    this.froth = layer(froth, 0);
+    this.lap = layer(lap, 0, this.boardBus);
     await this.playNextSong(context);
   }
 
@@ -190,13 +203,30 @@ export class OceanAudio {
     this.applyVolume();
   }
 
-  update(state: SurfState) {
+  update(input: SurfState) {
     const ctx = this.context;
-    if (!ctx || this.paused || !this.requested || ctx.state !== 'running' || ctx.currentTime < this.nextMix) return;
-    this.nextMix = ctx.currentTime + 0.12;
+    if (!ctx || this.paused || !this.requested || ctx.state !== 'running') return;
+    const state = acousticState(input);
+    if (this.contacts) this.cues.update(state, this.contacts.play);
+    if (ctx.currentTime < this.nextMix) return;
+    this.nextMix = ctx.currentTime + .04;
     const motion = Math.min(1, Math.hypot(state.vx, state.vz) / 8);
     const isRiding = state.mode === 'ride' || state.mode === 'kickout';
-    this.reef?.gain.gain.setTargetAtTime(.32 + .08 * motion, ctx.currentTime, 1.2);
+    const cover=state.cover??0;
+    const foam = state.whitewater ?? 0;
+    const now = ctx.currentTime;
+    this.wallPan?.pan.setTargetAtTime(-state.breakDirection*(.42-.32*cover), now, .16);
+    this.vault?.gain.gain.setTargetAtTime(.66*cover, now, .09);
+    this.vault?.source.playbackRate.setTargetAtTime(.86+.22*motion-.13*cover, now, .22);
+    this.froth?.gain.gain.setTargetAtTime(.47*foam + .13*cover, now, .12);
+    this.froth?.source.playbackRate.setTargetAtTime(.82+.35*foam, now, .15);
+    this.lap?.gain.gain.setTargetAtTime(isRiding ? 0 : .48*(1-.75*motion), now, .22);
+    const lip=state.endless ? state.breaking*Math.max(0,1-state.face/9) : state.breaking*state.energy;
+    // The curtain rolls over the high frequencies first. Keep music outside
+    // this filter, then let the rail cut through as the surfer emerges.
+    this.sea?.gain.setTargetAtTime(-2.8-9*cover,ctx.currentTime,.14);
+    this.sea?.frequency.setTargetAtTime(4700-3200*cover,ctx.currentTime,.19);
+    this.reef?.gain.gain.setTargetAtTime(.32+.08*motion+.18*lip+.19*cover+.26*(state.whitewater??0),ctx.currentTime,.23);
     if (this.headland && ctx.currentTime >= this.nextHeadland) {
       const breeze = ctx.createBufferSource(), pan = ctx.createStereoPanner(), level = ctx.createGain();
       breeze.buffer = this.headland;
@@ -208,22 +238,11 @@ export class OceanAudio {
       this.nextHeadland = ctx.currentTime + this.headland.duration + 19 + Math.random() * 33;
     }
     const noseWash=bowPressure(state.nose)*.50;
-    this.rail?.gain.gain.setTargetAtTime(isRiding ? motion * (.14 + Math.min(1,Math.abs(state.bank)) * .24 + noseWash) : 0,ctx.currentTime,.22);
-    this.railPan?.pan.setTargetAtTime(state.bank * .6,ctx.currentTime,.24);
-    const stroke = Math.floor(state.time * 2 / PADDLE_CYCLE_SECONDS);
-    if (this.stroke && state.paddlePosture > .9 && stroke !== this.lastStroke && (state.mode === 'paddle' || state.mode === 'approach')) {
-      const source = ctx.createBufferSource();
-      source.buffer = this.stroke;
-      source.playbackRate.value = stroke % 2 ? 1.035 : .985;
-      const pan = ctx.createStereoPanner(), level = ctx.createGain();
-      pan.pan.value = stroke % 2 ? .29 : -.29;
-      level.gain.value = .22;
-      source.connect(pan).connect(level).connect(this.boardBus!);
-      source.onended = () => { source.disconnect(); pan.disconnect(); level.disconnect(); };
-      source.start();
-    }
-    this.lastStroke = stroke;
-    this.cove?.gain.gain.setTargetAtTime(.32 + motion * .05, ctx.currentTime, .65);
+    const turn=state.turn??0,pressure=Math.abs(turn);
+    this.rail?.gain.gain.setTargetAtTime(isRiding ? motion * (.12 + .17*Math.abs(state.railAngle) + .23*state.spray + noseWash + .25*pressure) : 0,ctx.currentTime,pressure>.1?.06:.15);
+    this.rail?.source.playbackRate.setTargetAtTime(.81+.25*motion+.145*state.spray-.21*pressure,ctx.currentTime,.10);
+    this.railPan?.pan.setTargetAtTime(state.bank*.44-turn*.64,ctx.currentTime,.12);
+    this.cove?.gain.gain.setTargetAtTime((.32 + motion * .05)*(1-.54*cover-.34*foam), ctx.currentTime, .65);
   }
 
   pause(paused: boolean) {
@@ -269,7 +288,9 @@ export class OceanAudio {
     this.musicGain?.disconnect();
     this.coastBus?.disconnect();
     this.boardBus?.disconnect();
-    for (const layer of [this.cove, this.rail, this.reef]) {
+    this.contacts?.stop();
+    this.wallPan?.disconnect();
+    for (const layer of [this.cove, this.rail, this.reef, this.vault, this.froth, this.lap]) {
       layer?.source.stop();
       layer?.source.disconnect();
       layer?.gain.disconnect();
