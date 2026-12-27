@@ -32,6 +32,13 @@ async function boot(){
  const preferences=readPreferences(raw,matchMedia('(prefers-reduced-motion: reduce)').matches);
  const params=new URLSearchParams(location.search),lab=params.get('lab')==='1';
  const canvas=el<HTMLCanvasElement>('sea'),audio=new OceanAudio();
+ document.addEventListener('click',event=>{
+  const button=event.target instanceof Element ? event.target.closest('button') : null;
+  if(!button || button.closest('.touch-controls') || button.matches('#sound,#mixer-enable,[data-steer],#nose-ride'))return;
+  if(button.matches('#photo,#settings,#help,#pause,#swell-report,[data-open]'))audio.feedback('paper');
+  else if(button.matches('#start,#watch,#drift,#light,[data-light],[data-direction]'))audio.feedback('glass');
+  else audio.feedback('button');
+ },true);
  let renderer:CoastalRenderer;
  let selectRider: Awaited<ReturnType<typeof loadSurfer>>['selectRider'];
  let switchingRider = false;
@@ -400,7 +407,7 @@ async function boot(){
    }
   }
   renderer.render(interpolate(),dt,{intro:!started,reducedMotion:preferences.reducedMotion,gateIndex:run.gateIndex,roomy:preferences.assist});
-  audio.update(state());audio.pause(pauseSound());
+  audio.update(state(),preferences.light);audio.pause(pauseSound());
   uiTimer+=dt;if(uiTimer>=.10){uiTimer=0;updateUi()}
  }
  applyComfort();changeLight(preferences.light,false);

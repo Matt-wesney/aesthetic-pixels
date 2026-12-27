@@ -66,3 +66,4 @@ try{
   throw error;
 }
 console.log('Portable HTML',statSync('dist/index.html').size,'bytes with',seen.size,'embedded media files');
+await import('./sounds.mjs');

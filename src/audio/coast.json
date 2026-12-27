@@ -1,0 +1,1017 @@
+[
+  {
+    "group": "Sea spray",
+    "clips": [
+      {
+        "name": "Mist fan",
+        "start": 0.0,
+        "duration": 0.439
+      },
+      {
+        "name": "High flick",
+        "start": 0.539,
+        "duration": 0.589
+      },
+      {
+        "name": "Needle jet",
+        "start": 1.228,
+        "duration": 0.739
+      },
+      {
+        "name": "Veil sweep",
+        "start": 2.067,
+        "duration": 0.889
+      },
+      {
+        "name": "Spindrift",
+        "start": 3.056,
+        "duration": 1.039
+      },
+      {
+        "name": "Wind shear",
+        "start": 4.195,
+        "duration": 1.189
+      }
+    ]
+  },
+  {
+    "group": "Rail cut water",
+    "clips": [
+      {
+        "name": "Edge slice",
+        "start": 5.484,
+        "duration": 0.44
+      },
+      {
+        "name": "Glass cut",
+        "start": 6.024,
+        "duration": 0.54
+      },
+      {
+        "name": "Ribbon spray",
+        "start": 6.664,
+        "duration": 0.64
+      },
+      {
+        "name": "Hard gouge",
+        "start": 7.404,
+        "duration": 0.740021
+      },
+      {
+        "name": "Side slip",
+        "start": 8.244021,
+        "duration": 0.84
+      },
+      {
+        "name": "Release sheet",
+        "start": 9.184021,
+        "duration": 0.94
+      }
+    ]
+  },
+  {
+    "group": "Board tail hitting water",
+    "clips": [
+      {
+        "name": "Flat slap",
+        "start": 10.224021,
+        "duration": 0.534
+      },
+      {
+        "name": "Tail pop",
+        "start": 10.858021,
+        "duration": 0.614
+      },
+      {
+        "name": "Chop skip",
+        "start": 11.572021,
+        "duration": 0.694
+      },
+      {
+        "name": "Double slap",
+        "start": 12.366021,
+        "duration": 0.774
+      },
+      {
+        "name": "Deep slap",
+        "start": 13.240021,
+        "duration": 0.882021
+      },
+      {
+        "name": "Tail dig",
+        "start": 14.222042,
+        "duration": 1.002
+      }
+    ]
+  },
+  {
+    "group": "Water drops on fiberglass",
+    "clips": [
+      {
+        "name": "Fat bead",
+        "start": 15.324042,
+        "duration": 0.206083
+      },
+      {
+        "name": "Twin drops",
+        "start": 15.630125,
+        "duration": 0.248729
+      },
+      {
+        "name": "Thin rain",
+        "start": 15.978854,
+        "duration": 0.331125
+      },
+      {
+        "name": "Runoff",
+        "start": 16.409979,
+        "duration": 0.461083
+      },
+      {
+        "name": "Bead roll",
+        "start": 16.971062,
+        "duration": 0.58775
+      },
+      {
+        "name": "Drip cluster",
+        "start": 17.658812,
+        "duration": 0.754125
+      }
+    ]
+  },
+  {
+    "group": "Water pouring off surfboard",
+    "clips": [
+      {
+        "name": "Narrow stream",
+        "start": 18.512937,
+        "duration": 0.785188
+      },
+      {
+        "name": "Short torrent",
+        "start": 19.398125,
+        "duration": 0.849437
+      },
+      {
+        "name": "Cupped spill",
+        "start": 20.347562,
+        "duration": 0.891979
+      },
+      {
+        "name": "Trickle",
+        "start": 21.339542,
+        "duration": 1.012
+      },
+      {
+        "name": "Sheet fall",
+        "start": 22.451542,
+        "duration": 1.131979
+      },
+      {
+        "name": "Last pour",
+        "start": 23.683521,
+        "duration": 1.252
+      }
+    ]
+  },
+  {
+    "group": "Surfboard nose plowing water",
+    "clips": [
+      {
+        "name": "Bow splash",
+        "start": 25.035521,
+        "duration": 1.13
+      },
+      {
+        "name": "Pearl dive",
+        "start": 26.265521,
+        "duration": 1.18
+      },
+      {
+        "name": "Bow ripple",
+        "start": 27.545521,
+        "duration": 1.23
+      },
+      {
+        "name": "Nose slap",
+        "start": 28.875521,
+        "duration": 1.28
+      },
+      {
+        "name": "Bow scoop",
+        "start": 30.255521,
+        "duration": 1.33
+      },
+      {
+        "name": "Plume",
+        "start": 31.685521,
+        "duration": 1.38
+      }
+    ]
+  },
+  {
+    "group": "Water sucking and swirling",
+    "clips": [
+      {
+        "name": "Pocket gulp",
+        "start": 33.165521,
+        "duration": 0.652
+      },
+      {
+        "name": "Vortex",
+        "start": 33.917521,
+        "duration": 0.772
+      },
+      {
+        "name": "Drain swirl",
+        "start": 34.789521,
+        "duration": 0.891979
+      },
+      {
+        "name": "Suction pop",
+        "start": 35.7815,
+        "duration": 1.012
+      },
+      {
+        "name": "Backwash",
+        "start": 36.8935,
+        "duration": 1.131979
+      },
+      {
+        "name": "Whirlpool",
+        "start": 38.125479,
+        "duration": 1.252
+      }
+    ]
+  },
+  {
+    "group": "Surf wax friction under bare feet",
+    "clips": [
+      {
+        "name": "Heel twist",
+        "start": 39.477479,
+        "duration": 1.168813
+      },
+      {
+        "name": "Toe drag",
+        "start": 40.746292,
+        "duration": 0.485083
+      },
+      {
+        "name": "Sticky lift",
+        "start": 41.331375,
+        "duration": 0.266437
+      },
+      {
+        "name": "Ball pivot",
+        "start": 41.697812,
+        "duration": 0.319417
+      },
+      {
+        "name": "Arch rub",
+        "start": 42.117229,
+        "duration": 0.602604
+      },
+      {
+        "name": "Toe press",
+        "start": 42.819833,
+        "duration": 0.381333
+      }
+    ]
+  },
+  {
+    "group": "Hollow wood board impacts",
+    "clips": [
+      {
+        "name": "Knuckle",
+        "start": 43.301167,
+        "duration": 0.203792
+      },
+      {
+        "name": "Rail bump",
+        "start": 43.604958,
+        "duration": 0.344417
+      },
+      {
+        "name": "Heel knock",
+        "start": 44.049375,
+        "duration": 0.640604
+      },
+      {
+        "name": "Deck tap",
+        "start": 44.789979,
+        "duration": 0.432333
+      },
+      {
+        "name": "Board clack",
+        "start": 45.322313,
+        "duration": 0.220271
+      },
+      {
+        "name": "Dull palm",
+        "start": 45.642583,
+        "duration": 0.3865
+      }
+    ]
+  },
+  {
+    "group": "Surfboard flex creaking",
+    "clips": [
+      {
+        "name": "Stringer strain",
+        "start": 46.129083,
+        "duration": 0.673854
+      },
+      {
+        "name": "Deck bend",
+        "start": 46.902938,
+        "duration": 0.48
+      },
+      {
+        "name": "Resin tick",
+        "start": 47.482937,
+        "duration": 0.48
+      },
+      {
+        "name": "Load creak",
+        "start": 48.062937,
+        "duration": 0.48
+      },
+      {
+        "name": "Recoil",
+        "start": 48.642938,
+        "duration": 0.48
+      },
+      {
+        "name": "Flex groan",
+        "start": 49.222938,
+        "duration": 0.48
+      }
+    ]
+  },
+  {
+    "group": "Surf leash movements",
+    "clips": [
+      {
+        "name": "Cord snap",
+        "start": 49.802937,
+        "duration": 0.283896
+      },
+      {
+        "name": "Cuff tug",
+        "start": 50.186833,
+        "duration": 0.524417
+      },
+      {
+        "name": "Rubber flick",
+        "start": 50.81125,
+        "duration": 0.452667
+      },
+      {
+        "name": "Leash whip",
+        "start": 51.363917,
+        "duration": 0.433
+      },
+      {
+        "name": "Plug click",
+        "start": 51.896917,
+        "duration": 0.692312
+      },
+      {
+        "name": "Cord slap",
+        "start": 52.689229,
+        "duration": 0.277208
+      }
+    ]
+  },
+  {
+    "group": "Surf fin in water",
+    "clips": [
+      {
+        "name": "Fin hum",
+        "start": 53.066437,
+        "duration": 0.44
+      },
+      {
+        "name": "Fin whistle",
+        "start": 53.606437,
+        "duration": 0.54
+      },
+      {
+        "name": "Fin chatter",
+        "start": 54.246437,
+        "duration": 0.64
+      },
+      {
+        "name": "Cavitation",
+        "start": 54.986438,
+        "duration": 0.740021
+      },
+      {
+        "name": "Skeg slice",
+        "start": 55.826458,
+        "duration": 0.84
+      },
+      {
+        "name": "Fin flutter",
+        "start": 56.766458,
+        "duration": 1.103063
+      }
+    ]
+  },
+  {
+    "group": "Ocean breaker impacts",
+    "clips": [
+      {
+        "name": "Lip slam",
+        "start": 57.969521,
+        "duration": 1.86
+      },
+      {
+        "name": "Reef hammer",
+        "start": 59.929521,
+        "duration": 1.86
+      },
+      {
+        "name": "Split crash",
+        "start": 61.889521,
+        "duration": 1.860021
+      },
+      {
+        "name": "Set impact",
+        "start": 63.849542,
+        "duration": 1.86
+      },
+      {
+        "name": "Closeout",
+        "start": 65.809542,
+        "duration": 1.86
+      },
+      {
+        "name": "Shore pound",
+        "start": 67.769542,
+        "duration": 1.86
+      }
+    ]
+  },
+  {
+    "group": "Foam fizz",
+    "clips": [
+      {
+        "name": "Fine lace",
+        "start": 69.729542,
+        "duration": 1.35
+      },
+      {
+        "name": "Air pearls",
+        "start": 71.179542,
+        "duration": 1.35
+      },
+      {
+        "name": "Foam boil",
+        "start": 72.629542,
+        "duration": 1.35
+      },
+      {
+        "name": "Froth crackle",
+        "start": 74.079542,
+        "duration": 1.350021
+      },
+      {
+        "name": "Soft hiss",
+        "start": 75.529562,
+        "duration": 1.35
+      },
+      {
+        "name": "White hiss",
+        "start": 76.979563,
+        "duration": 1.349979
+      }
+    ]
+  },
+  {
+    "group": "Underwater bubbles",
+    "clips": [
+      {
+        "name": "Deep blurp",
+        "start": 78.429542,
+        "duration": 0.652
+      },
+      {
+        "name": "Bubble cloud",
+        "start": 79.181542,
+        "duration": 1.441646
+      },
+      {
+        "name": "Air pocket",
+        "start": 80.723187,
+        "duration": 0.891979
+      },
+      {
+        "name": "Escaping air",
+        "start": 81.715167,
+        "duration": 1.012
+      },
+      {
+        "name": "Foam tunnel",
+        "start": 82.827167,
+        "duration": 1.396646
+      },
+      {
+        "name": "Bubble chain",
+        "start": 84.323813,
+        "duration": 1.338458
+      }
+    ]
+  },
+  {
+    "group": "Hollow wave surges",
+    "clips": [
+      {
+        "name": "Cave boom",
+        "start": 85.762271,
+        "duration": 2.22
+      },
+      {
+        "name": "Pressure swell",
+        "start": 88.082271,
+        "duration": 2.22
+      },
+      {
+        "name": "Tube roar",
+        "start": 90.402271,
+        "duration": 2.22
+      },
+      {
+        "name": "Roof fall",
+        "start": 92.722271,
+        "duration": 2.22
+      },
+      {
+        "name": "Spit blast",
+        "start": 95.042271,
+        "duration": 2.22
+      },
+      {
+        "name": "Barrel draw",
+        "start": 97.362271,
+        "duration": 2.22
+      }
+    ]
+  },
+  {
+    "group": "Shore wave receding",
+    "clips": [
+      {
+        "name": "Gravel roll",
+        "start": 99.682271,
+        "duration": 1.35
+      },
+      {
+        "name": "Rock wash",
+        "start": 101.132271,
+        "duration": 1.35
+      },
+      {
+        "name": "Sand hiss",
+        "start": 102.582271,
+        "duration": 1.35
+      },
+      {
+        "name": "Reef drain",
+        "start": 104.032271,
+        "duration": 1.350021
+      },
+      {
+        "name": "Pebble rush",
+        "start": 105.482292,
+        "duration": 1.35
+      },
+      {
+        "name": "Shingle pull",
+        "start": 106.932292,
+        "duration": 1.844333
+      }
+    ]
+  },
+  {
+    "group": "Seagull calls",
+    "clips": [
+      {
+        "name": "Gull cry",
+        "start": 108.876625,
+        "duration": 0.549292
+      },
+      {
+        "name": "Gull bark",
+        "start": 109.525917,
+        "duration": 0.964229
+      },
+      {
+        "name": "Gull laugh",
+        "start": 110.590146,
+        "duration": 0.743833
+      },
+      {
+        "name": "Gull mew",
+        "start": 111.433979,
+        "duration": 0.480229
+      },
+      {
+        "name": "Gull pair",
+        "start": 112.014208,
+        "duration": 1.195292
+      },
+      {
+        "name": "Gull glide",
+        "start": 113.3095,
+        "duration": 1.203917
+      }
+    ]
+  },
+  {
+    "group": "Shorebird calls",
+    "clips": [
+      {
+        "name": "Low trill",
+        "start": 114.613417,
+        "duration": 0.883
+      },
+      {
+        "name": "Beach squeak",
+        "start": 115.596417,
+        "duration": 0.872208
+      },
+      {
+        "name": "Single peep",
+        "start": 116.568625,
+        "duration": 0.390042
+      },
+      {
+        "name": "Whistler",
+        "start": 117.058667,
+        "duration": 0.388208
+      },
+      {
+        "name": "Double call",
+        "start": 117.546875,
+        "duration": 1.529
+      },
+      {
+        "name": "Chirp pair",
+        "start": 119.175875,
+        "duration": 1.082771
+      }
+    ]
+  },
+  {
+    "group": "Distant harbor hardware",
+    "clips": [
+      {
+        "name": "Buoy bell",
+        "start": 120.358646,
+        "duration": 2.008979
+      },
+      {
+        "name": "Halyard clink",
+        "start": 122.467625,
+        "duration": 2.008979
+      },
+      {
+        "name": "Mooring ring",
+        "start": 124.576604,
+        "duration": 2.008979
+      },
+      {
+        "name": "Mast ping",
+        "start": 126.685583,
+        "duration": 2.008979
+      },
+      {
+        "name": "Bell buoy pair",
+        "start": 128.794563,
+        "duration": 2.008979
+      },
+      {
+        "name": "Chain knock",
+        "start": 130.903542,
+        "duration": 2.008979
+      }
+    ]
+  },
+  {
+    "group": "Sea wind gusts",
+    "clips": [
+      {
+        "name": "Cliff gust",
+        "start": 133.012521,
+        "duration": 1.98
+      },
+      {
+        "name": "Offshore puff",
+        "start": 135.092521,
+        "duration": 1.98
+      },
+      {
+        "name": "Cross breeze",
+        "start": 137.172521,
+        "duration": 1.98
+      },
+      {
+        "name": "Headwind",
+        "start": 139.252521,
+        "duration": 1.98
+      },
+      {
+        "name": "Dune gust",
+        "start": 141.332521,
+        "duration": 1.98
+      },
+      {
+        "name": "Squall",
+        "start": 143.412521,
+        "duration": 1.98
+      }
+    ]
+  },
+  {
+    "group": "Seabird wing flaps",
+    "clips": [
+      {
+        "name": "Wingbeat",
+        "start": 145.492521,
+        "duration": 0.92
+      },
+      {
+        "name": "Feather rush",
+        "start": 146.512521,
+        "duration": 0.92
+      },
+      {
+        "name": "Takeoff",
+        "start": 147.532521,
+        "duration": 0.92
+      },
+      {
+        "name": "Low pass",
+        "start": 148.552521,
+        "duration": 0.92
+      },
+      {
+        "name": "Double flap",
+        "start": 149.572521,
+        "duration": 0.92
+      },
+      {
+        "name": "Wing sweep",
+        "start": 150.592521,
+        "duration": 0.92
+      }
+    ]
+  },
+  {
+    "group": "Wet swimsuit fabric movement",
+    "clips": [
+      {
+        "name": "Seam tug",
+        "start": 151.612521,
+        "duration": 0.414667
+      },
+      {
+        "name": "Cloth flick",
+        "start": 152.127187,
+        "duration": 0.382
+      },
+      {
+        "name": "Damp fold",
+        "start": 152.609187,
+        "duration": 0.628313
+      },
+      {
+        "name": "Waist twist",
+        "start": 153.3375,
+        "duration": 1.207812
+      },
+      {
+        "name": "Fabric stretch",
+        "start": 154.645312,
+        "duration": 0.524083
+      },
+      {
+        "name": "Wet flutter",
+        "start": 155.269396,
+        "duration": 0.499417
+      }
+    ]
+  },
+  {
+    "group": "Surfer breathing quietly after exercise without words",
+    "clips": [
+      {
+        "name": "Quick inhale",
+        "start": 155.868812,
+        "duration": 1.111167
+      },
+      {
+        "name": "Steady exhale",
+        "start": 157.079979,
+        "duration": 0.432292
+      },
+      {
+        "name": "Recovery puff",
+        "start": 157.612271,
+        "duration": 0.880583
+      },
+      {
+        "name": "Slow intake",
+        "start": 158.592854,
+        "duration": 0.506938
+      },
+      {
+        "name": "Long release",
+        "start": 159.199792,
+        "duration": 0.420687
+      },
+      {
+        "name": "Short breath",
+        "start": 159.720479,
+        "duration": 0.399438
+      }
+    ]
+  },
+  {
+    "group": "Bare skin and wet palm movement",
+    "clips": [
+      {
+        "name": "Hand rub",
+        "start": 160.219917,
+        "duration": 0.218083
+      },
+      {
+        "name": "Palm pat",
+        "start": 160.538,
+        "duration": 0.218208
+      },
+      {
+        "name": "Forearm brush",
+        "start": 160.856208,
+        "duration": 0.22975
+      },
+      {
+        "name": "Knee slap",
+        "start": 161.185958,
+        "duration": 0.268375
+      },
+      {
+        "name": "Finger slide",
+        "start": 161.554333,
+        "duration": 0.253146
+      },
+      {
+        "name": "Palm release",
+        "start": 161.907479,
+        "duration": 0.308
+      }
+    ]
+  },
+  {
+    "group": "Neoprene rubbing and stretching",
+    "clips": [
+      {
+        "name": "Shoulder reach",
+        "start": 162.315479,
+        "duration": 0.3215
+      },
+      {
+        "name": "Crouch fold",
+        "start": 162.736979,
+        "duration": 1.156813
+      },
+      {
+        "name": "Elbow bend",
+        "start": 163.993792,
+        "duration": 0.460083
+      },
+      {
+        "name": "Ankle shift",
+        "start": 164.553875,
+        "duration": 0.653604
+      },
+      {
+        "name": "Knee bend",
+        "start": 165.307479,
+        "duration": 0.445333
+      },
+      {
+        "name": "Back stretch",
+        "start": 165.852812,
+        "duration": 0.263062
+      }
+    ]
+  },
+  {
+    "group": "Tiny wooden button clicks for user interface",
+    "clips": [
+      {
+        "name": "Cedar tick",
+        "start": 166.215875,
+        "duration": 0.203813
+      },
+      {
+        "name": "Bamboo latch",
+        "start": 166.519688,
+        "duration": 0.136042
+      },
+      {
+        "name": "Driftwood switch",
+        "start": 166.755729,
+        "duration": 0.163479
+      },
+      {
+        "name": "Teak button",
+        "start": 167.019208,
+        "duration": 0.182562
+      },
+      {
+        "name": "Maple snap",
+        "start": 167.301771,
+        "duration": 0.32
+      },
+      {
+        "name": "Cork press",
+        "start": 167.721771,
+        "duration": 0.206313
+      }
+    ]
+  },
+  {
+    "group": "Tiny glassy water plops for user interface",
+    "clips": [
+      {
+        "name": "Glass bead",
+        "start": 168.028083,
+        "duration": 0.277562
+      },
+      {
+        "name": "Tide pop",
+        "start": 168.405646,
+        "duration": 0.225375
+      },
+      {
+        "name": "Pearl touch",
+        "start": 168.731021,
+        "duration": 0.304167
+      },
+      {
+        "name": "Drop tap",
+        "start": 169.135188,
+        "duration": 0.255
+      },
+      {
+        "name": "Sea glass",
+        "start": 169.490187,
+        "duration": 0.238083
+      },
+      {
+        "name": "Pool ping",
+        "start": 169.828271,
+        "duration": 0.233208
+      }
+    ]
+  },
+  {
+    "group": "Mechanical interface",
+    "clips": [
+      {
+        "name": "Shutter snap",
+        "start": 170.161479,
+        "duration": 0.25775
+      },
+      {
+        "name": "Film wind",
+        "start": 170.519229,
+        "duration": 0.32
+      },
+      {
+        "name": "Clasp release",
+        "start": 170.939229,
+        "duration": 0.32
+      },
+      {
+        "name": "Lens lock",
+        "start": 171.359229,
+        "duration": 0.32
+      },
+      {
+        "name": "Slider tick",
+        "start": 171.779229,
+        "duration": 0.263646
+      },
+      {
+        "name": "Switch flick",
+        "start": 172.142875,
+        "duration": 0.32
+      }
+    ]
+  }
+]

@@ -1,3 +1,6 @@
+import { CoastPlayer, CoastCues } from './coast.ts';
+import type { Light } from '../preferences.ts';
+import coastUrl from './assets/coast.mp3';
 import { acousticState, ContactPlayer, SurfCues } from './contacts.ts';
 import contactUrl from './assets/contact.mp3';
 import vaultUrl from './assets/vault.mp3';
@@ -45,6 +48,8 @@ export class OceanAudio {
   private musicGain?: GainNode;
   private nextSong = Math.floor(Math.random() * soundtrack.length);
   private rail?: Layer;
+  private details?: CoastPlayer;
+  private detailCues = new CoastCues();
   private contacts?: ContactPlayer;
   private cues = new SurfCues();
   private vault?: Layer;
@@ -158,6 +163,10 @@ export class OceanAudio {
     this.vault = layer(vault, 0, this.wallPan);
     this.froth = layer(froth, 0);
     this.lap = layer(lap, 0, this.boardBus);
+    // A failed optional bank should never silence the base ocean mix.
+    void decode(context, coastUrl).then(buffer => {
+      if (!this.disposed) this.details = new CoastPlayer(context, buffer, this.boardBus!, this.coastBus!);
+    }).catch(error => console.warn('Additional surf effects unavailable',error));
     await this.playNextSong(context);
   }
 
@@ -203,10 +212,11 @@ export class OceanAudio {
     this.applyVolume();
   }
 
-  update(input: SurfState) {
+  update(input: SurfState, light: Light = 'day') {
     const ctx = this.context;
     if (!ctx || this.paused || !this.requested || ctx.state !== 'running') return;
     const state = acousticState(input);
+    if (this.details) this.detailCues.update(state, light, this.details.play);
     if (this.contacts) this.cues.update(state, this.contacts.play);
     if (ctx.currentTime < this.nextMix) return;
     this.nextMix = ctx.currentTime + .04;
@@ -243,6 +253,10 @@ export class OceanAudio {
     this.rail?.source.playbackRate.setTargetAtTime(.81+.25*motion+.145*state.spray-.21*pressure,ctx.currentTime,.10);
     this.railPan?.pan.setTargetAtTime(state.bank*.44-turn*.64,ctx.currentTime,.12);
     this.cove?.gain.gain.setTargetAtTime((.32 + motion * .05)*(1-.54*cover-.34*foam), ctx.currentTime, .65);
+  }
+
+  feedback(kind: 'glass'|'button'|'paper') {
+    if (this.requested && !this.paused && this.context?.state==='running') this.details?.interface(kind);
   }
 
   pause(paused: boolean) {
@@ -288,6 +302,7 @@ export class OceanAudio {
     this.musicGain?.disconnect();
     this.coastBus?.disconnect();
     this.boardBus?.disconnect();
+    this.details?.stop();
     this.contacts?.stop();
     this.wallPan?.disconnect();
     for (const layer of [this.cove, this.rail, this.reef, this.vault, this.froth, this.lap]) {
