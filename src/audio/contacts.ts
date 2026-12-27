@@ -144,7 +144,7 @@ export class SurfCues {
     }
     if (!this.inside && n.cover > .53) {
       this.inside = true;
-      play('carve', .25, -.55*side, .69);
+      if (n.foam < .3) play('carve', .17, -.55*side, .69);
     } else if (this.inside && n.cover < .18) {
       this.inside = false;
       play('spray', .28, .56*side, 1.24);
@@ -155,9 +155,9 @@ export class SurfCues {
       play('splash', .44, -.33*side, .91);
     } else if (n.foam < .14) this.broken = false;
 
-    if (n.turn > .125 && p.turn <= .125) {
-      play('carve', .25 + .14*n.spray, -Math.sign(s.turn!)*.69, 1.12-.23*n.load);
-      this.nextSpray = n.time + .64;
+    if (n.turn > .125 && p.turn <= .125 && n.time >= this.nextSpray && n.foam < .35 && !this.inside) {
+      play('carve', .15 + .13*n.spray, -Math.sign(s.turn!)*.69, 1.12-.23*n.load);
+      this.nextSpray = n.time + 1.35 + Math.random()*.62;
     } else if (n.time > this.nextSpray && n.foam < .3 && n.spray > .68 && p.spray <= .68) {
       play('spray', .16, -.54*Math.sign(s.railAngle), 1.19);
       this.nextSpray = n.time + .95;

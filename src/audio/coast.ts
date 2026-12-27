@@ -99,12 +99,27 @@ export class CoastCues {
   private due = new Map<string,number>();
   private effort = 0;
   private lastRail = 0;
+  private lastShift = -Infinity;
+  private lastWildlife?: Group;
+  private textures = new Map<Group,number>();
+
+  // Share the foreground between plausible sources, favoring rested ones.
+  private accent(now:number, choices:Group[], play:Emit, gain:number, pan:number) {
+    const available = choices.filter(g=>now-(this.textures.get(g)??-Infinity)>2.2);
+    if (!available.length) return;
+    const group = available[Math.floor(Math.random()*available.length)];
+    this.textures.set(group,now);
+    play(group,gain*(.8+.2*Math.random()),pan,.025+.045*Math.random());
+  }
 
   update(s:Frame, light:Light, play:Emit) {
     const p = this.prev, n = this.prev = sample(s);
     const now = n.time;
     if (!p || now < p.time || now-p.time > .5 || p.direction !== n.direction) {
       this.due.clear();
+      this.textures.clear();
+      this.lastShift = -Infinity;
+      this.lastWildlife = undefined;
       this.due.set('wildlife', now+5+Math.random()*7);
       this.due.set('wind', now+3+Math.random()*7);
       this.due.set('shore', now+8+Math.random()*10);
@@ -124,7 +139,8 @@ export class CoastCues {
     if (open && ready('wildlife',14+Math.random()*22)) {
       const pool:Group[] = light==='moon' ? ['harbor','wings','wind'] :
         light==='day' ? ['gull','shorebird','wings','shorebird'] : ['gull','harbor','wings'];
-      const species = pool[Math.floor(Math.random()*pool.length)];
+      const fresh = pool.filter(g=>g!==this.lastWildlife);
+      const species = this.lastWildlife = fresh[Math.floor(Math.random()*fresh.length)];
       play(species, species==='wings'?.09:.07, (Math.random()<.5?-1:1)*(.41+Math.random()*.45));
     }
     if (n.mode !== p.mode) {
@@ -135,24 +151,33 @@ export class CoastCues {
     if (n.mode!=='ride' && n.mode!=='kickout') return;
     const dt = now-p.time;
     this.effort *= Math.exp(-dt/4);
+    // Let the continuous rail and whitewater carry small corrections.
+    // A sustained change of edge gets one detail, never a fixed pair.
     if (force>.22 && rail!==this.lastRail) {
       const reversal = this.lastRail!==0;
       this.lastRail = rail;
-      if (ready('edge',.65)) {
-        play(reversal?'slice':'fin',.17,-rail*.58);
-        play(reversal?'flex':'suit',.115,rail*.19,.075);
-        this.effort += reversal ? 1 : .42;
+      this.lastShift = now;
+      this.effort += reversal ? .7 : .35;
+      if (open && ready('edge',.85+Math.random()*.55)) {
+        const choices:Group[] = reversal ? ['slice','flex','suit'] : ['fin','suit'];
+        if (n.speed>6.6) choices.push('fin');
+        this.accent(now,choices,play,.115+.045*n.spray,-rail*.31);
       }
     }
-    if (force<.08 && Math.abs(p.roll)>=.08 && ready('release',1.4)) {
-      play(n.spray>.3?'mist':'drops',.115,-Math.sign(p.roll)*.43);
-      if (n.speed>6.5) play('cord',.085,.21,.12);
+    if (open && force<.08 && Math.abs(p.roll)>=.08 && now-this.lastShift>.48 &&
+        ready('release',1.7+Math.random()*1.6)) {
+      const choices:Group[] = [n.spray>.3?'mist':'drops'];
+      if (n.speed>6.5) choices.push('cord');
+      if (n.step===0) choices.push('suit');
+      this.accent(now,choices,play,.11,-Math.sign(p.roll)*.29);
     }
-    if (force>.28 && n.speed>6 && ready('fin',4+Math.random()*4)) play('fin',.092,-rail*.32);
-    if (n.spray>.55 && p.spray<=.55 && ready('fan',1.6)) play('mist',.14,-rail*.74);
-    if (n.step!==p.step && ready('foot',.22)) {
-      play(n.step>p.step?'wax':'skin',.14,n.step%2?.14:-.14);
-      if (n.step===1 || n.step===3) play('cloth',.09,0,.04);
+    if (open && force>.28 && n.speed>6 && now-this.lastShift>1.1 && ready('fin',4+Math.random()*4))
+      this.accent(now,['fin','flex'],play,.09,-rail*.32);
+    if (open && n.spray>.55 && p.spray<=.55 && now-this.lastShift>.7 && ready('fan',2.4+Math.random()*1.8))
+      this.accent(now,['mist'],play,.13,-rail*.74);
+    // The contact layer already plays the actual footfall on every step.
+    if (n.step!==p.step && ready('foot',.56+Math.random()*.28)) {
+      this.accent(now,[n.step>p.step?'wax':'skin','cloth','suit'],play,.125,n.step%2?.14:-.14);
       this.effort+=.35;
     }
     if (n.strain>.22 && p.strain<=.22 && ready('nose',1.4)) play('bow',.22,.1);
@@ -160,23 +185,23 @@ export class CoastCues {
       play('wood',.16,0); play('runoff',.17,.28,.39);
       this.effort+=1.4;
     }
-    if (n.load>.55 && p.load<=.55 && ready('crouch',1.1)) play('suit',.12,0);
-    if (this.effort>1.65 && open && ready('breath',7)) {
+    if (n.load>.55 && p.load<=.55) this.accent(now,['suit','cloth'],play,.115,0);
+    if (this.effort>1.65 && open && ready('breath',9+Math.random()*6)) {
       play('breath',.085,0,.16);
       this.effort *= .35;
     }
     if (n.cover>.42 && p.cover<=.42 && ready('roof',3)) play('tube',.23,-side*.43);
     if (n.cover<.2 && p.cover>=.2 && ready('exit',2.5)) play('runoff',.155,side*.37,.17);
     if (n.foam>.32 && p.foam<=.32 && ready('impact',2.4)) {
-      play('breaker',.24,-side*.48); play('air',.16,side*.12,.22);
+      play('breaker',.19,-side*.48);
     }
+    if (n.foam>.68 && p.foam<=.68 && ready('bubbles',3.5)) play('air',.155,side*.12,.12);
     if (n.foam<.17 && p.foam>=.17 && ready('wash',2)) {
-      play('suction',.125,-side*.13); play('foam',.16,side*.29,.21);
+      this.accent(now,['suction','foam'],play,.135,side*.19);
     }
-    if (n.face*p.face<0 && Math.abs(n.face-p.face)<2 && ready('crest',2)) {
+    if (open && n.face*p.face<0 && Math.abs(n.face-p.face)<2 && ready('crest',2)) {
       play(n.speed>6?'tail':'bow',.145,side*.19);
       if (n.foam<.1) play('foam',.09,-side*.44,.19);
     }
   }
 }
-
